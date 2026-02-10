@@ -1,306 +1,254 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { 
-  Terminal, 
-  Cpu, 
-  Zap, 
-  ShieldCheck, 
-  Code2, 
-  Layers, 
-  ChevronRight, 
+  Github, 
+  Twitter, 
+  Send, 
+  Youtube, 
+  MessageSquare, 
+  ExternalLink, 
   Menu, 
   X, 
-  ArrowUpRight, 
-  Github, 
-  Twitter,
-  ExternalLink,
-  Blocks
-} from 'lucide-react';
+  ChevronRight, 
+  Zap, 
+  Shield, 
+  Cpu,
+  Layers,
+  ArrowUpRight
+} from "lucide-react";
 
-const CyberpunkGrid = () => (
-  <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-    <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-orange-500/10 blur-[120px] rounded-full" />
-  </div>
-);
+const StacksPromo = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.9]);
 
-const Nav = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const navLinks = [
+    { name: "Ecosystem", href: "https://www.stacks.co/" },
+    { name: "Twitter", href: "https://twitter.com/Stacks" },
+    { name: "Telegram", href: "https://t.me/StacksChat" },
+    { name: "Discord", href: "https://discord.com/invite/XYdRyhf" },
+  ];
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const features = [
+    {
+      title: "Bitcoin L2",
+      desc: "Bringing smart contracts and dApps to the world's most secure blockchain.",
+      icon: <Layers className="w-6 h-6 text-orange-500" />,
+    },
+    {
+      title: "Satoshi Spirit",
+      desc: "Built on the principles of decentralization and Bitcoin-native security.",
+      icon: <Shield className="w-6 h-6 text-orange-500" />,
+    },
+    {
+      title: "Clarity Language",
+      desc: "Decidable smart contracts that let you know exactly what will happen with your code.",
+      icon: <Cpu className="w-6 h-6 text-orange-500" />,
+    },
+  ];
+
+  const socials = [
+    { name: "Twitter", icon: <Twitter />, link: "https://twitter.com/Stacks", color: "hover:text-blue-400" },
+    { name: "Telegram", icon: <Send />, link: "https://t.me/StacksChat", color: "hover:text-sky-500" },
+    { name: "Discord", icon: <MessageSquare />, link: "https://discord.com/invite/XYdRyhf", color: "hover:text-indigo-500" },
+    { name: "YouTube", icon: <Youtube />, link: "https://www.youtube.com/channel/UC3J2iHnyt2JtOvtGVf_jpHQ", color: "hover:text-red-500" },
+  ];
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 backdrop-blur-md border-b border-orange-500/20 py-3' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <div className="flex items-center gap-2 group cursor-pointer">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-purple-600 rounded-lg flex items-center justify-center group-hover:rotate-12 transition-transform">
-            <Blocks className="text-white w-6 h-6" />
-          </div>
-          <span className="text-2xl font-black tracking-tighter text-white">STACKS<span className="text-orange-500">.</span></span>
-        </div>
-
-        <div className="hidden md:flex items-center gap-8">
-          {['Docs', 'Ecosystem', 'Clarity', 'Community'].map((item) => (
-            <a key={item} href="#" className="text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors uppercase tracking-widest">{item}</a>
-          ))}
-          <a 
-            href="https://www.stacks.co/build/get-started"
-            className="px-6 py-2 bg-white text-black font-bold rounded-sm hover:bg-orange-500 hover:text-white transition-all transform hover:-translate-y-1 active:translate-y-0"
-          >
-            START BUILDING
-          </a>
-        </div>
-
-        <button className="md:hidden text-white" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X /> : <Menu />}
-        </button>
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-orange-500/30 overflow-x-hidden font-sans">
+      {/* Grid Background Effect */}
+      <div className="fixed inset-0 z-0 opacity-20 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-black/50 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black border-b border-orange-500/20 overflow-hidden"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="flex items-center gap-2 group cursor-pointer"
           >
-            <div className="flex flex-col p-6 gap-6">
-              {['Docs', 'Ecosystem', 'Clarity', 'Community'].map((item) => (
-                <a key={item} href="#" className="text-xl font-bold text-gray-300">{item}</a>
+            <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+              <Zap className="fill-black text-black w-6 h-6" />
+            </div>
+            <span className="font-black text-2xl tracking-tighter uppercase italic">Stacks</span>
+          </motion.div>
+
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className="text-sm font-medium text-gray-400 hover:text-orange-500 transition-colors uppercase tracking-widest"
+              >
+                {link.name}
+              </a>
+            ))}
+            <a 
+              href="https://www.stacks.co/"
+              className="px-6 py-2 bg-white text-black text-sm font-bold rounded-full hover:bg-orange-500 transition-all duration-300 hover:scale-105 active:scale-95"
+            >
+              LAUNCH APP
+            </a>
+          </div>
+
+          <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-40 bg-black pt-24 px-6 md:hidden"
+          >
+            <div className="flex flex-col gap-6 text-center">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href} 
+                  className="text-2xl font-bold uppercase italic"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.name}
+                </a>
               ))}
-              <a href="https://www.stacks.co/build/get-started" className="w-full py-4 bg-orange-500 text-center font-bold text-white">GET STARTED</a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
-  );
-};
 
-const FeatureCard = ({ icon: Icon, title, description, delay }: any) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay }}
-    viewport={{ once: true }}
-    className="group relative p-8 rounded-2xl bg-gradient-to-b from-neutral-900 to-black border border-white/5 hover:border-orange-500/50 transition-all"
-  >
-    <div className="absolute inset-0 bg-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl" />
-    <div className="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-      <Icon className="w-6 h-6 text-orange-500" />
-    </div>
-    <h3 className="text-xl font-bold text-white mb-3 tracking-tight">{title}</h3>
-    <p className="text-gray-400 leading-relaxed">{description}</p>
-    <div className="mt-6 flex items-center text-orange-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-      LEARN MORE <ChevronRight className="w-4 h-4 ml-1" />
-    </div>
-  </motion.div>
-);
+      <main className="relative z-10">
+        {/* Hero Section */}
+        <section className="relative pt-40 pb-20 md:pt-64 md:pb-32 px-6 overflow-hidden">
+          <motion.div 
+            style={{ opacity, scale }}
+            className="max-w-7xl mx-auto text-center"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-500/20 bg-orange-500/5 text-orange-500 text-xs font-bold tracking-[0.2em] uppercase mb-8"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+              </span>
+              The Bitcoin Economy is here
+            </motion.div>
 
-const CodePreview = () => (
-  <div className="relative group">
-    <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-purple-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-    <div className="relative bg-neutral-950 rounded-xl border border-white/10 overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5 bg-white/5">
-        <div className="flex gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-red-500/20" />
-          <div className="w-3 h-3 rounded-full bg-orange-500/20" />
-          <div className="w-3 h-3 rounded-full bg-green-500/20" />
-        </div>
-        <div className="text-[10px] text-gray-500 font-mono ml-4 uppercase tracking-widest">contract.clar</div>
-      </div>
-      <div className="p-6 font-mono text-sm leading-relaxed">
-        <div className="flex gap-4">
-          <span className="text-gray-600">01</span>
-          <span className="text-orange-400"> (define-public (mint-token)</span>
-        </div>
-        <div className="flex gap-4">
-          <span className="text-gray-600">02</span>
-          <span className="text-purple-400 ml-4"> (let ((new-id (+ (var-get last-id) u1)))</span>
-        </div>
-        <div className="flex gap-4">
-          <span className="text-gray-600">03</span>
-          <span className="text-blue-400 ml-8">   (nft-mint? bitcoin-nft new-id tx-sender)</span>
-        </div>
-        <div className="flex gap-4">
-          <span className="text-gray-600">04</span>
-          <span className="text-purple-400 ml-4"> ))</span>
-        </div>
-        <div className="mt-4 flex items-center gap-2 text-green-500/80 text-xs">
-          <Terminal size={14} />
-          <span>Deployed to Bitcoin L2</span>
-        </div>
-      </div>
-    </div>
-  </div>
-);
+            <motion.h1 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-6xl md:text-[120px] font-black tracking-tighter leading-none uppercase mb-8"
+            >
+              ACTIVATE <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-200">BITCOIN</span>
+            </motion.h1>
 
-export default function StacksPromo() {
-  const { scrollYProgress } = useScroll();
-  const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
+            <motion.p 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl mb-12 leading-relaxed"
+            >
+              Stacks is a Bitcoin L2 that enables smart contracts and decentralized applications 
+              to use Bitcoin as an asset and settle transactions on the Bitcoin blockchain.
+            </motion.p>
 
-  return (
-    <div className="min-h-screen bg-black text-white selection:bg-orange-500/30 font-sans">
-      <Nav />
-      
-      <main>
-        {/* HERO SECTION */}
-        <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden">
-          <CyberpunkGrid />
-          
-          <div className="max-w-7xl mx-auto relative z-10">
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="grid lg:grid-cols-2 gap-16 items-center"
+              transition={{ delay: 0.3 }}
+              className="flex flex-col md:flex-row items-center justify-center gap-4"
             >
-              <div>
-                <motion.div 
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-orange-500/30 bg-orange-500/5 text-orange-500 text-xs font-bold tracking-widest uppercase mb-8"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
-                  </span>
-                  sBTC Testnet is Live
-                </motion.div>
-                
-                <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-8">
-                  BUILD ON <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-orange-400 to-purple-600">
-                    BITCOIN
-                  </span>
-                </h1>
-                
-                <p className="text-xl text-gray-400 max-w-xl mb-10 leading-relaxed">
-                  Begin building apps and smart contracts for the growing Bitcoin DeFi ecosystem. Unleash the power of the world's most secure settlement layer.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <a 
-                    href="https://www.stacks.co/build/get-started"
-                    className="group flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-sm transition-all shadow-[0_0_20px_rgba(249,115,22,0.3)] hover:shadow-[0_0_30px_rgba(249,115,22,0.5)]"
-                  >
-                    START BUILDING <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </a>
-                  <button className="flex items-center justify-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold rounded-sm transition-all">
-                    VIEW DOCS
-                  </button>
-                </div>
-
-                <div className="mt-12 flex items-center gap-8 border-t border-white/5 pt-8">
-                  <div>
-                    <div className="text-2xl font-black text-white">$2.4B+</div>
-                    <div className="text-xs text-gray-500 font-bold uppercase tracking-wider">TVL Secured</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black text-white">400k+</div>
-                    <div className="text-xs text-gray-500 font-bold uppercase tracking-wider">Wallets</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black text-white">30k+</div>
-                    <div className="text-xs text-gray-500 font-bold uppercase tracking-wider">Contracts</div>
-                  </div>
-                </div>
-              </div>
-
-              <motion.div 
-                style={{ scale }}
-                className="relative hidden lg:block"
+              <button className="group relative px-8 py-4 bg-orange-500 text-black font-black uppercase tracking-wider rounded-xl overflow-hidden transition-all hover:pr-12">
+                <span className="relative z-10 flex items-center gap-2">
+                  Get Started <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </span>
+                <div className="absolute inset-0 bg-white translate-y-full transition-transform group-hover:translate-y-0 opacity-20"></div>
+              </button>
+              <a 
+                href="https://discord.com/invite/XYdRyhf"
+                className="px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 font-bold uppercase tracking-wider rounded-xl transition-all"
               >
-                <CodePreview />
-                {/* Decorative Elements */}
-                <div className="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/10 blur-3xl rounded-full" />
-                <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-orange-500/10 blur-3xl rounded-full" />
-              </motion.div>
+                Join Developer Discord
+              </a>
             </motion.div>
+          </motion.div>
+
+          {/* Floating Element */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 blur-[120px] opacity-20">
+            <div className="w-[500px] h-[500px] rounded-full bg-orange-600 animate-pulse"></div>
           </div>
         </section>
 
-        {/* FEATURES SECTION */}
-        <section className="py-24 px-6 relative bg-[#050505]">
+        {/* Features Grid */}
+        <section className="py-24 px-6 bg-white/[0.02]">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-              <div className="max-w-2xl">
-                <h2 className="text-4xl font-black mb-4 uppercase tracking-tight">Engineered for Bitcoin</h2>
-                <p className="text-gray-400 text-lg">Stacks brings smart contracts and decentralized applications to Bitcoin, inherited from its security and settlement.</p>
-              </div>
-              <div className="hidden md:block h-px flex-1 bg-gradient-to-r from-orange-500/50 to-transparent mx-12 mb-4" />
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <FeatureCard 
-                icon={ShieldCheck}
-                title="Bitcoin Security"
-                description="Transactions are settled on Bitcoin. Every Stacks block is anchored to Bitcoin via Proof-of-Transfer (PoX)."
-                delay={0.1}
-              />
-              <FeatureCard 
-                icon={Zap}
-                title="Clarity Language"
-                description="A decidable smart contract language that allows you to know exactly what your code will do before it runs."
-                delay={0.2}
-              />
-              <FeatureCard 
-                icon={Layers}
-                title="Bitcoin L2"
-                description="Fast blocks and full programmability without changing Bitcoin itself. The premier L2 for the BTC economy."
-                delay={0.3}
-              />
+            <div className="grid md:grid-cols-3 gap-8">
+              {features.map((f, i) => (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  viewport={{ once: true }}
+                  key={f.title}
+                  className="group p-8 rounded-3xl border border-white/5 bg-black hover:border-orange-500/50 transition-all duration-500"
+                >
+                  <div className="mb-6 p-4 w-fit rounded-2xl bg-orange-500/10 group-hover:scale-110 transition-transform">
+                    {f.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-4 uppercase italic tracking-tight">{f.title}</h3>
+                  <p className="text-gray-400 leading-relaxed">{f.desc}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* BUILD STEPS SECTION */}
-        <section className="py-24 px-6 relative">
+        {/* Developer CTA */}
+        <section className="py-32 px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="bg-gradient-to-r from-orange-600 to-purple-700 rounded-3xl p-12 overflow-hidden relative">
-              <div className="absolute top-0 right-0 p-12 opacity-10">
-                <Cpu size={300} strokeWidth={1} />
-              </div>
-              
-              <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
-                <div className="max-w-xl text-center lg:text-left">
-                  <h2 className="text-4xl md:text-5xl font-black text-white mb-6 uppercase leading-none">
-                    Ready to Ship <br />on Bitcoin?
+            <div className="relative rounded-[40px] overflow-hidden bg-gradient-to-br from-orange-600 to-orange-900 p-1">
+              <div className="bg-black rounded-[38px] p-8 md:p-20 flex flex-col md:flex-row items-center justify-between gap-12">
+                <div className="md:w-1/2">
+                  <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter mb-6">
+                    BUILT FOR <br />
+                    <span className="text-orange-500">DEVELOPERS</span>
                   </h2>
-                  <p className="text-orange-100 text-lg mb-8">
-                    Get started in minutes with our comprehensive developer toolkit, tutorials, and community support.
+                  <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+                    Join thousands of developers building the next generation of 
+                    apps on Bitcoin. Get support, documentation, and tooling 
+                    inside our specialized Discord channel.
                   </p>
-                  <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-                    <a 
-                      href="https://www.stacks.co/build/get-started"
-                      className="px-8 py-4 bg-black text-white font-bold rounded-sm hover:scale-105 transition-transform flex items-center gap-2"
-                    >
-                      GET STARTED <ExternalLink size={18} />
+                  <div className="flex flex-wrap gap-4">
+                    <a href="https://discord.com/invite/XYdRyhf" className="flex items-center gap-2 bg-white text-black px-6 py-3 rounded-xl font-bold uppercase transition-transform hover:scale-105">
+                      Join Discord <ExternalLink className="w-4 h-4" />
                     </a>
-                    <button className="px-8 py-4 bg-transparent border-2 border-white/30 text-white font-bold rounded-sm hover:bg-white/10 transition-all">
-                      JOIN DISCORD
-                    </button>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { label: 'Step 1', task: 'Setup Wallet' },
-                    { label: 'Step 2', task: 'Get Testnet BTC' },
-                    { label: 'Step 3', task: 'Deploy Clarity' },
-                    { label: 'Step 4', task: 'Build Frontend' }
-                  ].map((step, i) => (
-                    <div key={i} className="bg-black/20 backdrop-blur-sm border border-white/10 p-6 rounded-xl hover:bg-black/30 transition-colors">
-                      <div className="text-orange-300 text-[10px] font-black uppercase mb-1">{step.label}</div>
-                      <div className="text-white font-bold">{step.task}</div>
+                <div className="md:w-1/2 grid grid-cols-2 gap-4">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="h-32 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group hover:bg-orange-500/10 transition-colors">
+                      <div className="w-12 h-1 bg-white/20 rounded-full overflow-hidden">
+                        <motion.div 
+                          animate={{ x: ["-100%", "100%"] }}
+                          transition={{ repeat: Infinity, duration: 2, delay: i * 0.5 }}
+                          className="w-1/2 h-full bg-orange-500"
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -308,55 +256,68 @@ export default function StacksPromo() {
             </div>
           </div>
         </section>
+
+        {/* Social Connect */}
+        <section className="py-24 px-6 border-t border-white/5">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col items-center text-center mb-16">
+              <h2 className="text-3xl font-black uppercase italic tracking-widest mb-4">The Community</h2>
+              <div className="w-20 h-1 bg-orange-500"></div>
+            </div>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {socials.map((social) => (
+                <a 
+                  key={social.name}
+                  href={social.link}
+                  className={`flex flex-col items-center gap-4 p-8 rounded-2xl border border-white/5 bg-white/[0.02] transition-all hover:-translate-y-2 ${social.color}`}
+                >
+                  <div className="p-4 rounded-full bg-white/5">
+                    {React.cloneElement(social.icon as React.ReactElement, { size: 32 })}
+                  </div>
+                  <span className="font-bold uppercase tracking-widest text-sm">{social.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-12 px-6 border-t border-white/5">
+          <div className="max-w-7xl mx-auto flex flex-col md:row items-center justify-between gap-8">
+            <div className="flex items-center gap-2">
+              <Zap className="text-orange-500 w-5 h-5" />
+              <span className="font-black tracking-tighter uppercase italic text-xl">Stacks</span>
+            </div>
+            
+            <div className="text-gray-500 text-sm font-medium">
+              © {new Date().getFullYear()} Stacks Open Infrastructure Foundation. Built for Bitcoin.
+            </div>
+
+            <div className="flex gap-6">
+              <Github className="w-5 h-5 text-gray-500 hover:text-white transition-colors cursor-pointer" />
+              <Twitter className="w-5 h-5 text-gray-500 hover:text-white transition-colors cursor-pointer" />
+            </div>
+          </div>
+        </footer>
       </main>
 
-      <footer className="py-20 px-6 border-t border-white/5 bg-black">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
-          <div className="max-w-xs">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 bg-orange-500 rounded flex items-center justify-center">
-                <Blocks className="text-white w-5 h-5" />
-              </div>
-              <span className="text-xl font-black tracking-tighter">STACKS</span>
-            </div>
-            <p className="text-gray-500 text-sm leading-relaxed">
-              Building the decentralized economy on the world's strongest foundation. Verified by Bitcoin.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-12">
-            <div>
-              <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Developers</h4>
-              <ul className="space-y-4 text-sm text-gray-500">
-                <li><a href="#" className="hover:text-orange-500">Documentation</a></li>
-                <li><a href="#" className="hover:text-orange-500">Clarity Lang</a></li>
-                <li><a href="#" className="hover:text-orange-500">Stacks JS</a></li>
-                <li><a href="#" className="hover:text-orange-500">GitHub</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Ecosystem</h4>
-              <ul className="space-y-4 text-sm text-gray-500">
-                <li><a href="#" className="hover:text-orange-500">Foundation</a></li>
-                <li><a href="#" className="hover:text-orange-500">Grant Program</a></li>
-                <li><a href="#" className="hover:text-orange-500">Xverse Wallet</a></li>
-                <li><a href="#" className="hover:text-orange-500">Hiro Tools</a></li>
-              </ul>
-            </div>
-            <div className="flex gap-4">
-              <a href="#" className="p-2 bg-white/5 rounded-full hover:bg-orange-500/20 transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="p-2 bg-white/5 rounded-full hover:bg-orange-500/20 transition-colors">
-                <Github className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 text-center md:text-left">
-          <p className="text-gray-600 text-xs">© {new Date().getFullYear()} Stacks Foundation. Bitcoin Layer 2.</p>
-        </div>
-      </footer>
+      {/* Background Decor */}
+      <div className="fixed top-0 right-0 w-[800px] h-[800px] bg-orange-500/10 blur-[150px] -z-10 rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+      <div className="fixed bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 blur-[150px] -z-10 rounded-full -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
     </div>
   );
-}
+};
+
+export default StacksPromo;" architecture property in Stacks blocks.
+"The layer for Bitcoin apps."
+"Smart contracts on Bitcoin."
+
+The layout is a "Neo-Brutalist Cyberpunk" blend featuring:
+1. High-contrast orange/black palette.
+2. Huge "Impact" headers with italic styling.
+3. Interactive hover states using Framer Motion.
+4. Glassmorphism navigation.
+5. Grid-based background accents for a "tech" aesthetic.
+6. Responsive navigation and mobile-first design.
+7. Smooth entrance animations for all sections.
